@@ -197,6 +197,68 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeItemMakeInfo;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopMsg;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
+import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillInfo;
+import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.AllyCrest;
+import org.l2jmobius.gameserver.network.serverpackets.AllyCrestSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExAttributeEnchantResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExAttributeEnchantResultSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExBaseAttributeCancelResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
+import org.l2jmobius.gameserver.network.serverpackets.ExChooseInventoryAttributeItem;
+import org.l2jmobius.gameserver.network.serverpackets.ExChooseInventoryAttributeItemSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExDuelAskStart;
+import org.l2jmobius.gameserver.network.serverpackets.ExDuelEnd;
+import org.l2jmobius.gameserver.network.serverpackets.ExDuelReady;
+import org.l2jmobius.gameserver.network.serverpackets.ExDuelStart;
+import org.l2jmobius.gameserver.network.serverpackets.ExDuelUpdateUserInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfoDetail;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfoDetailSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillList;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExFishingEnd;
+import org.l2jmobius.gameserver.network.serverpackets.ExFishingHpRegen;
+import org.l2jmobius.gameserver.network.serverpackets.ExFishingStart;
+import org.l2jmobius.gameserver.network.serverpackets.ExFishingStartCombat;
+import org.l2jmobius.gameserver.network.serverpackets.ExFishingStartSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExGetBookMarkInfoPacket;
+import org.l2jmobius.gameserver.network.serverpackets.ExHeroList;
+import org.l2jmobius.gameserver.network.serverpackets.ExHeroListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExListPartyMatchingWaitingRoom;
+import org.l2jmobius.gameserver.network.serverpackets.ExNoticePostSent;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchList;
+import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomMember;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutCommissionResultForVariationMake;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutCommissionResultForVariationMakeSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutIntensiveResultForVariationMake;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationCancel;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationMake;
+import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplyPostItemList;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplyPostItemListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplyReceivedPost;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplyReceivedPostSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplySentPost;
+import org.l2jmobius.gameserver.network.serverpackets.ExReplySentPostSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowBaseAttributeCancelWindow;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowManorDefaultInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowReceivedPostList;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowReceivedPostListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowSentPostList;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowSentPostListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowVariationCancelWindow;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowVariationMakeWindow;
+import org.l2jmobius.gameserver.network.serverpackets.ExVariationCancelResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExVariationResult;
+import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeReceivePowerInfo;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveSubPledgeCreated;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarList;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.Salvation140ExOpcodeRewriter;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroListSalvation140;
@@ -762,6 +824,51 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 			{
 				packet = new ExNoticePostArrivedSalvation140((ExNoticePostArrived) packet);
 			}
+			// Lote 6: SHIFT_ONLY 0xFE:xxxx packets via generic rewriter
+			else if (packet instanceof ExShowVariationMakeWindow) { packet = new Salvation140ExOpcodeRewriter(packet, 0x52); }
+			else if (packet instanceof ExShowVariationCancelWindow) { packet = new Salvation140ExOpcodeRewriter(packet, 0x53); }
+			else if (packet instanceof ExPutItemResultForVariationMake) { packet = new Salvation140ExOpcodeRewriter(packet, 0x54); }
+			else if (packet instanceof ExPutIntensiveResultForVariationMake) { packet = new Salvation140ExOpcodeRewriter(packet, 0x55); }
+			else if (packet instanceof ExVariationResult) { packet = new Salvation140ExOpcodeRewriter(packet, 0x57); }
+			else if (packet instanceof ExPutItemResultForVariationCancel) { packet = new Salvation140ExOpcodeRewriter(packet, 0x58); }
+			else if (packet instanceof ExVariationCancelResult) { packet = new Salvation140ExOpcodeRewriter(packet, 0x59); }
+			else if (packet instanceof ExShowBaseAttributeCancelWindow) { packet = new Salvation140ExOpcodeRewriter(packet, 0x75); }
+			else if (packet instanceof ExBaseAttributeCancelResult) { packet = new Salvation140ExOpcodeRewriter(packet, 0x76); }
+			else if (packet instanceof ExEnchantSkillResult) { packet = new Salvation140ExOpcodeRewriter(packet, 0xA8); }
+			else if (packet instanceof ExChangePostState) { packet = new Salvation140ExOpcodeRewriter(packet, 0xB4); }
+			else if (packet instanceof ExNoticePostSent) { packet = new Salvation140ExOpcodeRewriter(packet, 0xB5); }
+			else if (packet instanceof ExDuelAskStart) { packet = new Salvation140ExOpcodeRewriter(packet, 0x4D); }
+			else if (packet instanceof ExDuelReady) { packet = new Salvation140ExOpcodeRewriter(packet, 0x4E); }
+			else if (packet instanceof ExDuelStart) { packet = new Salvation140ExOpcodeRewriter(packet, 0x4F); }
+			else if (packet instanceof ExDuelEnd) { packet = new Salvation140ExOpcodeRewriter(packet, 0x50); }
+			else if (packet instanceof ExDuelUpdateUserInfo) { packet = new Salvation140ExOpcodeRewriter(packet, 0x51); }
+			else if (packet instanceof PledgeReceivePowerInfo) { packet = new Salvation140ExOpcodeRewriter(packet, 0x3E); }
+			else if (packet instanceof PledgeReceiveSubPledgeCreated) { packet = new Salvation140ExOpcodeRewriter(packet, 0x41); }
+			else if (packet instanceof ExQuestNpcLogList) { packet = new Salvation140ExOpcodeRewriter(packet, 0xC6); }
+			else if (packet instanceof ExGetBookMarkInfoPacket) { packet = new Salvation140ExOpcodeRewriter(packet, 0x85); }
+			else if (packet instanceof ExOlympiadMatchList) { packet = new Salvation140ExOpcodeRewriter(packet, 0xD5); }
+			// Lote 6: Changed-payload adapters
+			else if (packet instanceof ExPutCommissionResultForVariationMake) { packet = new ExPutCommissionResultForVariationMakeSalvation140((ExPutCommissionResultForVariationMake) packet); }
+			else if (packet instanceof ExChooseInventoryAttributeItem) { packet = new ExChooseInventoryAttributeItemSalvation140((ExChooseInventoryAttributeItem) packet, _player); }
+			else if (packet instanceof ExAttributeEnchantResult) { packet = new ExAttributeEnchantResultSalvation140((ExAttributeEnchantResult) packet); }
+			else if (packet instanceof AcquireSkillInfo) { packet = new AcquireSkillInfoSalvation140((AcquireSkillInfo) packet); }
+			else if (packet instanceof ExEnchantSkillList) { packet = new ExEnchantSkillListSalvation140((ExEnchantSkillList) packet); }
+			else if (packet instanceof ExEnchantSkillInfo) { packet = new ExEnchantSkillInfoSalvation140((ExEnchantSkillInfo) packet); }
+			else if (packet instanceof ExEnchantSkillInfoDetail) { packet = new ExEnchantSkillInfoDetailSalvation140((ExEnchantSkillInfoDetail) packet); }
+			else if (packet instanceof ExShowReceivedPostList) { packet = new ExShowReceivedPostListSalvation140((ExShowReceivedPostList) packet); }
+			else if (packet instanceof ExShowSentPostList) { packet = new ExShowSentPostListSalvation140((ExShowSentPostList) packet); }
+			else if (packet instanceof ExReplyReceivedPost) { packet = new ExReplyReceivedPostSalvation140((ExReplyReceivedPost) packet); }
+			else if (packet instanceof ExReplySentPost) { packet = new ExReplySentPostSalvation140((ExReplySentPost) packet); }
+			else if (packet instanceof ExReplyPostItemList)
+			{
+				final ExReplyPostItemList pl = (ExReplyPostItemList) packet;
+				_channel.writeAndFlush(new ExReplyPostItemListSalvation140(1, pl));
+				packet = new ExReplyPostItemListSalvation140(2, pl);
+			}
+			else if (packet instanceof ExHeroList) { packet = new ExHeroListSalvation140((ExHeroList) packet); }
+			else if (packet instanceof ExFishingStart) { packet = new ExFishingStartSalvation140((ExFishingStart) packet); }
+			else if (packet instanceof AllyCrest) { packet = new AllyCrestSalvation140((AllyCrest) packet); }
+			else if (packet instanceof PledgeReceiveWarList) { packet = new PledgeReceiveWarListSalvation140((PledgeReceiveWarList) packet); }
 			else if (!((packet instanceof KeyPacket)
 				|| (packet instanceof LoginResult)
 				|| (packet instanceof LoginFail)
@@ -864,6 +971,30 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof RecipeShopManageList)
 				|| (packet instanceof RecipeShopMsg)
 				|| (packet instanceof RecipeShopSellList)
+				|| (packet instanceof Salvation140ExOpcodeRewriter)
+				|| (packet instanceof ExPutCommissionResultForVariationMakeSalvation140)
+				|| (packet instanceof ExChooseInventoryAttributeItemSalvation140)
+				|| (packet instanceof ExAttributeEnchantResultSalvation140)
+				|| (packet instanceof AcquireSkillInfoSalvation140)
+				|| (packet instanceof ExEnchantSkillListSalvation140)
+				|| (packet instanceof ExEnchantSkillInfoSalvation140)
+				|| (packet instanceof ExEnchantSkillInfoDetailSalvation140)
+				|| (packet instanceof ExShowReceivedPostListSalvation140)
+				|| (packet instanceof ExShowSentPostListSalvation140)
+				|| (packet instanceof ExReplyReceivedPostSalvation140)
+				|| (packet instanceof ExReplySentPostSalvation140)
+				|| (packet instanceof ExReplyPostItemListSalvation140)
+				|| (packet instanceof ExHeroListSalvation140)
+				|| (packet instanceof ExFishingStartSalvation140)
+				|| (packet instanceof AllyCrestSalvation140)
+				|| (packet instanceof PledgeReceiveWarListSalvation140)
+				|| (packet instanceof PartyMatchDetail)
+				|| (packet instanceof ExPartyRoomMember)
+				|| (packet instanceof ExListPartyMatchingWaitingRoom)
+				|| (packet instanceof ExShowManorDefaultInfo)
+				|| (packet instanceof ExFishingEnd)
+				|| (packet instanceof ExFishingStartCombat)
+				|| (packet instanceof ExFishingHpRegen)
 				|| (packet instanceof TargetSelected)
 				|| (packet instanceof TargetUnselected)
 				|| (packet instanceof SystemMessage)
