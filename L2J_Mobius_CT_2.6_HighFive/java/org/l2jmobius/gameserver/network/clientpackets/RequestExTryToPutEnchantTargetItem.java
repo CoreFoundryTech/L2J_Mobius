@@ -50,7 +50,7 @@ public class RequestExTryToPutEnchantTargetItem implements IClientIncomingPacket
 			return;
 		}
 		
-		if (player.isEnchanting())
+		if (player.isEnchanting() && !client.isSalvation140Client())
 		{
 			return;
 		}

@@ -40,6 +40,7 @@ public class RequestExCancelEnchantItem implements IClientIncomingPacket
 		{
 			player.sendPacket(new EnchantResult(2, 0, 0));
 			player.setActiveEnchantItemId(PlayerInstance.ID_NONE);
+			player.setIsEnchanting(false);
 		}
 	}
 }

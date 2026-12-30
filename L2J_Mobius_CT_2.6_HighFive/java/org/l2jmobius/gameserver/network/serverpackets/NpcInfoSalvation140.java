@@ -71,7 +71,7 @@ public class NpcInfoSalvation140 implements IClientOutgoingPacket
 
 		// Block 2
 		packet.writeH(blockSize);
-		packet.writeD(_npc.getTemplate().getDisplayId() + 1000000);
+		packet.writeD(Salvation140NpcDisplayMap.resolve(_npc.getTemplate().getDisplayId()) + 1000000);
 		packet.writeD(_npc.getX());
 		packet.writeD(_npc.getY());
 		packet.writeD(_npc.getZ());

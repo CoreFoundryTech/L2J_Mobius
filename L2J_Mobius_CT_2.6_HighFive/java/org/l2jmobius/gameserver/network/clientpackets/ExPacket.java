@@ -2,6 +2,7 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.commons.network.IIncomingPacket;
 import org.l2jmobius.commons.network.PacketReader;
+import org.l2jmobius.gameserver.network.ConnectionState;
 import org.l2jmobius.gameserver.network.ExIncomingPackets;
 import org.l2jmobius.gameserver.network.GameClient;
 
@@ -86,6 +87,36 @@ public class ExPacket implements IClientIncomingPacket
 		int exPacketId = packet.readH() & 0xFFFF;
 		if (client.isSalvation140Client())
 		{
+			if (exPacketId == 0x00E3)
+			{
+				_exPacket = new RequestExAddEnchantScrollItemSalvation140();
+				return _exPacket.read(client, packet);
+			}
+			if (exPacketId == 0x00E4)
+			{
+				_exPacket = new RequestExRemoveEnchantSupportItemSalvation140();
+				return _exPacket.read(client, packet);
+			}
+			if (exPacketId == 0x0106)
+			{
+				_exPacket = new RequestVipAttendanceItemListSalvation140();
+				return _exPacket.read(client, packet);
+			}
+			if (exPacketId == 0x0107)
+			{
+				_exPacket = new RequestVipAttendanceCheckSalvation140();
+				return _exPacket.read(client, packet);
+			}
+			if (exPacketId == 0x011E)
+			{
+				_exPacket = new RequestTodoListSalvation140();
+				return _exPacket.read(client, packet);
+			}
+			if (exPacketId == 0x0120)
+			{
+				_exPacket = new RequestOneDayRewardReceiveSalvation140();
+				return _exPacket.read(client, packet);
+			}
 			exPacketId = remapSalvation140(exPacketId);
 		}
 		if ((exPacketId < 0) || (exPacketId >= ExIncomingPackets.PACKET_ARRAY.length))
@@ -104,6 +135,15 @@ public class ExPacket implements IClientIncomingPacket
 	@Override
 	public void run(GameClient client) throws Exception
 	{
+		if (_exIncomingPacket == null)
+		{
+			if (client.getConnectionState() != ConnectionState.IN_GAME)
+			{
+				return;
+			}
+			_exPacket.run(client);
+			return;
+		}
 		if (!_exIncomingPacket.getConnectionStates().contains(client.getConnectionState()))
 		{
 			return;

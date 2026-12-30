@@ -70,6 +70,10 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.Die;
 import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionList;
+import org.l2jmobius.gameserver.network.serverpackets.ExConnectedTimeAndGettableRewardSalvation140;
+import org.l2jmobius.gameserver.instancemanager.AttendanceSalvation140Manager;
+import org.l2jmobius.gameserver.network.serverpackets.ExOneDayReceiveRewardListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExVipAttendanceItemListSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ExGetBookMarkInfoPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ExNoticePostArrived;
 import org.l2jmobius.gameserver.network.serverpackets.ExNotifyPremiumItem;
@@ -392,6 +396,15 @@ public class EnterWorld implements IClientIncomingPacket
 		
 		// Send Action list
 		player.sendPacket(ExBasicActionList.STATIC_PACKET);
+		if (client.isSalvation140Client())
+		{
+			player.sendPacket(new ExOneDayReceiveRewardListSalvation140(player, true));
+			player.sendPacket(new ExConnectedTimeAndGettableRewardSalvation140(player));
+			if (AttendanceSalvation140Manager.getInstance().getState(player).isRewardAvailable())
+			{
+				player.sendPacket(new ExVipAttendanceItemListSalvation140(player));
+			}
+		}
 		
 		// Send Skill list
 		player.sendSkillList();

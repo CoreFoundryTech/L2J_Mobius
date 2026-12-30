@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrExtraUserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExVitalityPointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExVoteSystemInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExConnectedTimeAndGettableRewardSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExOneDayReceiveRewardListSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
@@ -266,6 +268,11 @@ public class PlayerStat extends PlayableStat
 		EventDispatcher.getInstance().notifyEventAsync(new OnPlayerLevelChanged(getActiveChar(), getLevel(), getLevel() + value), getActiveChar());
 		
 		final boolean levelIncreased = super.addLevel(value);
+		if (levelIncreased && (getActiveChar().getClient() != null) && getActiveChar().getClient().isSalvation140Client())
+		{
+			getActiveChar().sendPacket(new ExConnectedTimeAndGettableRewardSalvation140(getActiveChar()));
+			getActiveChar().sendPacket(new ExOneDayReceiveRewardListSalvation140(getActiveChar(), true));
+		}
 		if (levelIncreased)
 		{
 			if (!Config.DISABLE_TUTORIAL)

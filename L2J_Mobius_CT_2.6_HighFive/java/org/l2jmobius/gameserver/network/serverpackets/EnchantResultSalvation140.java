@@ -8,7 +8,16 @@ public class EnchantResultSalvation140 implements IClientOutgoingPacket
 {
 	private final int _result;
 	private final int _crystal;
-	private final int _count;
+	private final long _count;
+	private final int _enchantLevel;
+
+	public EnchantResultSalvation140(int result, int crystal, long count, int enchantLevel)
+	{
+		_result = result;
+		_crystal = crystal;
+		_count = count;
+		_enchantLevel = enchantLevel;
+	}
 
 	public EnchantResultSalvation140(EnchantResult src)
 	{
@@ -20,7 +29,7 @@ public class EnchantResultSalvation140 implements IClientOutgoingPacket
 			Field f3 = EnchantResult.class.getDeclaredField("_count"); f3.setAccessible(true); n = f3.getInt(src);
 		}
 		catch (Exception e) {}
-		_result = r; _crystal = c; _count = n;
+		_result = r; _crystal = c; _count = n; _enchantLevel = 0;
 	}
 
 	@Override
@@ -30,7 +39,7 @@ public class EnchantResultSalvation140 implements IClientOutgoingPacket
 		packet.writeD(_result);
 		packet.writeD(_crystal);
 		packet.writeQ(_count);
-		packet.writeD(0); // enchant level display
+		packet.writeD(_enchantLevel);
 		packet.writeH(0);
 		packet.writeH(0);
 		packet.writeH(0);

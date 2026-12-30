@@ -102,6 +102,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ItemList;
 import org.l2jmobius.gameserver.network.serverpackets.ItemListSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionList;
 import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExConnectedTimeAndGettableRewardSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExConfirmVipAttendanceCheckSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExOneDayReceiveRewardListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExVipAttendanceItemListSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ExUISetting;
 import org.l2jmobius.gameserver.network.serverpackets.ExUISettingSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSaySalvation140;
@@ -169,7 +173,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadUserInfoSalvatio
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantSupportItemResult;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantSupportItemResultSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantTargetItemResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantScrollItemResultSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantTargetItemResultSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExRemoveEnchantSupportItemResultSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgBuy;
 import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgSell;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeAttackerList;
@@ -967,6 +973,10 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof NpcSaySalvation140)
 				|| (packet instanceof ExUISettingSalvation140)
 				|| (packet instanceof ExBasicActionListSalvation140)
+				|| (packet instanceof ExOneDayReceiveRewardListSalvation140)
+				|| (packet instanceof ExConnectedTimeAndGettableRewardSalvation140)
+				|| (packet instanceof ExVipAttendanceItemListSalvation140)
+				|| (packet instanceof ExConfirmVipAttendanceCheckSalvation140)
 				|| (packet instanceof EtcStatusUpdateSalvation140)
 				|| (packet instanceof ExRotationSalvation140)
 				|| (packet instanceof HennaInfoSalvation140)
@@ -1015,6 +1025,8 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof EnchantResultSalvation140)
 				|| (packet instanceof ExPutEnchantTargetItemResultSalvation140)
 				|| (packet instanceof ExPutEnchantSupportItemResultSalvation140)
+				|| (packet instanceof ExPutEnchantScrollItemResultSalvation140)
+				|| (packet instanceof ExRemoveEnchantSupportItemResultSalvation140)
 				|| (packet instanceof ExOlympiadMatchEnd)
 				|| (packet instanceof ExOlympiadModeSalvation140)
 				|| (packet instanceof ExOlympiadUserInfoSalvation140)

@@ -33,6 +33,7 @@ import org.l2jmobius.gameserver.model.skills.Skill;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
+import org.l2jmobius.gameserver.network.serverpackets.EnchantResultSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ItemList;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
@@ -118,7 +119,7 @@ public class RequestEnchantItem implements IClientIncomingPacket
 		}
 		
 		// fast auto-enchant cheat check
-		if ((player.getActiveEnchantTimestamp() == 0) || ((System.currentTimeMillis() - player.getActiveEnchantTimestamp()) < 2000))
+		if (!client.isSalvation140Client() && ((player.getActiveEnchantTimestamp() == 0) || ((System.currentTimeMillis() - player.getActiveEnchantTimestamp()) < 2000)))
 		{
 			Util.handleIllegalPlayerAction(player, "Player " + player.getName() + " use autoenchant program ", Config.DEFAULT_PUNISH);
 			player.setActiveEnchantItemId(PlayerInstance.ID_NONE);
@@ -183,7 +184,7 @@ public class RequestEnchantItem implements IClientIncomingPacket
 						item.setEnchantLevel(item.getEnchantLevel() + 1);
 						item.updateDatabase();
 					}
-					player.sendPacket(new EnchantResult(0, 0, 0));
+					player.sendPacket(client.isSalvation140Client() ? new EnchantResultSalvation140(0, 0, 0, item.getEnchantLevel()) : new EnchantResult(0, 0, 0));
 					
 					if (Config.LOG_ITEM_ENCHANTS)
 					{
@@ -244,7 +245,7 @@ public class RequestEnchantItem implements IClientIncomingPacket
 					{
 						// safe enchant - remain old value
 						player.sendPacket(SystemMessageId.ENCHANT_FAILED_THE_ENCHANT_LEVEL_FOR_THE_CORRESPONDING_ITEM_WILL_BE_EXACTLY_RETAINED);
-						player.sendPacket(new EnchantResult(5, 0, 0));
+						player.sendPacket(client.isSalvation140Client() ? new EnchantResultSalvation140(5, 0, 0, item.getEnchantLevel()) : new EnchantResult(5, 0, 0));
 						
 						if (Config.LOG_ITEM_ENCHANTS)
 						{
@@ -456,7 +457,15 @@ public class RequestEnchantItem implements IClientIncomingPacket
 			}
 			
 			player.broadcastUserInfo();
-			player.setActiveEnchantItemId(PlayerInstance.ID_NONE);
+			if (client.isSalvation140Client() && (item.getCount() > 0) && (scroll.getCount() > 0))
+			{
+				player.setActiveEnchantItemId(scroll.getObjectId());
+			}
+			else
+			{
+				player.setActiveEnchantItemId(PlayerInstance.ID_NONE);
+			}
+			player.setIsEnchanting(false);
 		}
 	}
 }
