@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.network.OutgoingPackets;
 public class NpcHtmlMessage extends AbstractHtmlPacket
 {
 	private final int _itemId;
+	public int getItemId() { return _itemId; }
 	
 	public NpcHtmlMessage()
 	{

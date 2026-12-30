@@ -20,6 +20,7 @@ import org.l2jmobius.commons.network.PacketReader;
 import org.l2jmobius.gameserver.model.actor.instance.PlayerInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrExtraUserInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExTeleportToLocationActivateSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 
 /**
@@ -52,6 +53,10 @@ public class Appearing implements IClientIncomingPacket
 			player.onTeleported();
 		}
 		
+		if (client.isSalvation140Client())
+		{
+			client.sendPacket(new ExTeleportToLocationActivateSalvation140(player));
+		}
 		client.sendPacket(new UserInfo(player));
 		client.sendPacket(new ExBrExtraUserInfo(player));
 	}

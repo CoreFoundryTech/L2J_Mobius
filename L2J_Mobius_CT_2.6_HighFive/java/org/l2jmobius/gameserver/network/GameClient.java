@@ -45,8 +45,185 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.IClientOutgoingPacket;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
+import org.l2jmobius.gameserver.network.serverpackets.RestartResponse;
+import org.l2jmobius.gameserver.network.serverpackets.TeleportToLocation;
+import org.l2jmobius.gameserver.network.serverpackets.AbnormalStatusUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.AbnormalStatusUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.AbstractInventoryUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.Attack;
+import org.l2jmobius.gameserver.network.serverpackets.AttackSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.CharInfo;
+import org.l2jmobius.gameserver.network.serverpackets.CharInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.Die;
+import org.l2jmobius.gameserver.network.serverpackets.DieSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.DropItem;
+import org.l2jmobius.gameserver.network.serverpackets.DropItemSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.GetItem;
+import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillLaunched;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillLaunchedSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUseSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.MoveToPawn;
+import org.l2jmobius.gameserver.network.serverpackets.Revive;
+import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
+import org.l2jmobius.gameserver.network.serverpackets.SocialActionSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.SpawnItem;
+import org.l2jmobius.gameserver.network.serverpackets.SpawnItemSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.StatusUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExTeleportToLocationActivateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TeleportToLocationSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.CharCreateFail;
+import org.l2jmobius.gameserver.network.serverpackets.CharCreateOk;
+import org.l2jmobius.gameserver.network.serverpackets.CharSelected;
+import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ClientSetTime;
+import org.l2jmobius.gameserver.network.serverpackets.Ex2ndPasswordCheckSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExIsCharNameCreatable;
+import org.l2jmobius.gameserver.network.serverpackets.KeyPacket;
+import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
+import org.l2jmobius.gameserver.network.serverpackets.LoginFail;
+import org.l2jmobius.gameserver.network.serverpackets.LoginResult;
+import org.l2jmobius.gameserver.network.serverpackets.MoveToLocation;
+import org.l2jmobius.gameserver.network.serverpackets.NewCharacterSuccess;
 import org.l2jmobius.gameserver.network.serverpackets.ServerClose;
+import org.l2jmobius.gameserver.network.serverpackets.StopMove;
+import org.l2jmobius.gameserver.network.serverpackets.SunRise;
+import org.l2jmobius.gameserver.network.serverpackets.SunSet;
+import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
+import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
+import org.l2jmobius.gameserver.network.serverpackets.DeleteObject;
+import org.l2jmobius.gameserver.network.serverpackets.ItemList;
+import org.l2jmobius.gameserver.network.serverpackets.ItemListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionList;
+import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExUISetting;
+import org.l2jmobius.gameserver.network.serverpackets.ExUISettingSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.NpcSaySalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessageSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.AskJoinParty;
+import org.l2jmobius.gameserver.network.serverpackets.ChairSit;
+import org.l2jmobius.gameserver.network.serverpackets.ChangeMoveType;
+import org.l2jmobius.gameserver.network.serverpackets.ChangeWaitType;
+import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExRotation;
+import org.l2jmobius.gameserver.network.serverpackets.ExRotationSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExSetCompassZoneCode;
+import org.l2jmobius.gameserver.network.serverpackets.FriendList;
+import org.l2jmobius.gameserver.network.serverpackets.FriendListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.HennaInfo;
+import org.l2jmobius.gameserver.network.serverpackets.HennaInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.JoinParty;
+import org.l2jmobius.gameserver.network.serverpackets.MultiSellList;
+import org.l2jmobius.gameserver.network.serverpackets.MultiSellListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PartyMemberPosition;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowAdd;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowAddSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowAll;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowAllSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowDelete;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowDeleteAll;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PartySpelled;
+import org.l2jmobius.gameserver.network.serverpackets.PartySpelledSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PetDelete;
+import org.l2jmobius.gameserver.network.serverpackets.PetInfo;
+import org.l2jmobius.gameserver.network.serverpackets.PetInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PetItemList;
+import org.l2jmobius.gameserver.network.serverpackets.PetItemListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PetStatusUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.PetStatusUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeCrest;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeCrestSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAdd;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAll;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAllSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDelete;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDeleteAll;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdateSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeSkillList;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeSkillListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeStatusChanged;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeStatusChangedSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TutorialCloseHtml;
+import org.l2jmobius.gameserver.network.serverpackets.ChooseInventoryItem;
+import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
+import org.l2jmobius.gameserver.network.serverpackets.EnchantResultSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchEnd;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMode;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadModeSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadSpelledInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadSpelledInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadUserInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadUserInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantSupportItemResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantSupportItemResultSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantTargetItemResult;
+import org.l2jmobius.gameserver.network.serverpackets.ExPutEnchantTargetItemResultSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgBuy;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgSell;
+import org.l2jmobius.gameserver.network.serverpackets.SiegeAttackerList;
+import org.l2jmobius.gameserver.network.serverpackets.SiegeDefenderList;
+import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
+import org.l2jmobius.gameserver.network.serverpackets.QuestList;
+import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
+import org.l2jmobius.gameserver.network.serverpackets.SendMacroListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.SendTradeRequest;
+import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
+import org.l2jmobius.gameserver.network.serverpackets.StaticObject;
+import org.l2jmobius.gameserver.network.serverpackets.TradeDone;
+import org.l2jmobius.gameserver.network.serverpackets.TradeOtherAdd;
+import org.l2jmobius.gameserver.network.serverpackets.TradeOtherAddSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TradeOwnAdd;
+import org.l2jmobius.gameserver.network.serverpackets.TradeOwnAddSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TradeStart;
+import org.l2jmobius.gameserver.network.serverpackets.TradeStartSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
+import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtmlSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
+import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
+import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.network.serverpackets.ShowMiniMap;
+import org.l2jmobius.gameserver.network.serverpackets.SkillList;
+import org.l2jmobius.gameserver.network.serverpackets.SkillListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.AbstractNpcInfo;
+import org.l2jmobius.gameserver.network.serverpackets.MyTargetSelected;
+import org.l2jmobius.gameserver.network.serverpackets.MyTargetSelectedSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessageSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.NpcInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ShortCutInit;
+import org.l2jmobius.gameserver.network.serverpackets.ShortCutInitSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.TargetSelected;
+import org.l2jmobius.gameserver.network.serverpackets.TargetUnselected;
+import org.l2jmobius.gameserver.network.serverpackets.ExQuestItemList;
+import org.l2jmobius.gameserver.network.serverpackets.ExQuestItemListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.network.serverpackets.ExStorageMaxCount;
+import org.l2jmobius.gameserver.network.serverpackets.BuyList;
+import org.l2jmobius.gameserver.network.serverpackets.BuyListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExAdenaInvenCountSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
+import org.l2jmobius.gameserver.network.serverpackets.ExBuySellListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExStorageMaxCountSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoEquipSlotSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeightSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
+import org.l2jmobius.gameserver.network.serverpackets.ShowBoard;
+import org.l2jmobius.gameserver.network.serverpackets.UserInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.security.SecondaryPasswordAuth;
 import org.l2jmobius.gameserver.util.FloodProtectors;
@@ -88,6 +265,7 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 	private boolean _protocol;
 	private int _protocolVersion;
 	private ClientProtocolProfile _protocolProfile = ClientProtocolProfile.HIGH_FIVE;
+	private static final Set<String> SALVATION140_SKIPPED_LOGGED = ConcurrentHashMap.newKeySet();
 	
 	private int[][] trace;
 	
@@ -270,6 +448,391 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				{
 					((NpcInfo) packet).setLang(lang);
 				}
+			}
+		}
+		
+				if (isSalvation140Client())
+		{
+			if ((packet instanceof UserInfo) && (_player != null))
+			{
+				_channel.writeAndFlush(new UserInfoSalvation140(_player));
+				_channel.writeAndFlush(new ExUserInfoInvenWeightSalvation140(_player));
+				packet = new ExUserInfoEquipSlotSalvation140(_player);
+			}
+			else if ((packet instanceof ExStorageMaxCount) && (_player != null))
+			{
+				packet = new ExStorageMaxCountSalvation140(_player);
+			}
+			else if ((packet instanceof ExQuestItemList) && (_player != null))
+			{
+				_channel.writeAndFlush(new ExQuestItemListSalvation140(1, _player));
+				packet = new ExQuestItemListSalvation140(2, _player);
+			}
+			else if ((packet instanceof ItemList) && (_player != null))
+			{
+				_channel.writeAndFlush(new ItemListSalvation140(1, _player));
+				_channel.writeAndFlush(new ItemListSalvation140(2, _player));
+				_channel.writeAndFlush(new ExQuestItemListSalvation140(1, _player));
+				_channel.writeAndFlush(new ExQuestItemListSalvation140(2, _player));
+				_channel.writeAndFlush(new ExAdenaInvenCountSalvation140(_player));
+				packet = new ExUserInfoInvenWeightSalvation140(_player);
+			}
+			else if ((packet instanceof BuyList) && (_player != null))
+			{
+				packet = new BuyListSalvation140((BuyList) packet, _player);
+			}
+			else if ((packet instanceof ExBuySellList) && (_player != null))
+			{
+				packet = new ExBuySellListSalvation140((ExBuySellList) packet, _player);
+			}
+			else if ((packet instanceof SkillList) && (_player != null))
+			{
+				packet = new SkillListSalvation140(_player);
+			}
+			else if (packet instanceof AbstractNpcInfo.NpcInfo)
+			{
+				packet = new NpcInfoSalvation140(((AbstractNpcInfo.NpcInfo) packet).getNpc());
+			}
+			else if ((packet instanceof ShortCutInit) && (_player != null))
+			{
+				packet = new ShortCutInitSalvation140(_player);
+			}
+			else if (packet instanceof MyTargetSelected)
+			{
+				packet = new MyTargetSelectedSalvation140((MyTargetSelected) packet);
+			}
+			else if (packet instanceof Attack)
+			{
+				packet = new AttackSalvation140((Attack) packet);
+			}
+			else if (packet instanceof MagicSkillUse)
+			{
+				packet = new MagicSkillUseSalvation140((MagicSkillUse) packet);
+			}
+			else if (packet instanceof MagicSkillLaunched)
+			{
+				packet = new MagicSkillLaunchedSalvation140((MagicSkillLaunched) packet);
+			}
+			else if (packet instanceof StatusUpdate)
+			{
+				packet = new StatusUpdateSalvation140((StatusUpdate) packet);
+			}
+			else if (packet instanceof Die)
+			{
+				packet = new DieSalvation140((Die) packet);
+			}
+			else if (packet instanceof DropItem)
+			{
+				packet = new DropItemSalvation140((DropItem) packet);
+			}
+			else if (packet instanceof SpawnItem)
+			{
+				packet = new SpawnItemSalvation140((SpawnItem) packet);
+			}
+			else if (packet instanceof AbstractInventoryUpdate)
+			{
+				packet = new InventoryUpdateSalvation140((AbstractInventoryUpdate) packet);
+			}
+			else if (packet instanceof AbnormalStatusUpdate)
+			{
+				packet = new AbnormalStatusUpdateSalvation140((AbnormalStatusUpdate) packet);
+			}
+			else if (packet instanceof SocialAction)
+			{
+				packet = new SocialActionSalvation140((SocialAction) packet);
+			}
+			else if ((packet instanceof CharInfo) && (((CharInfo) packet).getPlayer() != null))
+			{
+				packet = new CharInfoSalvation140(((CharInfo) packet).getPlayer());
+			}
+			else if (packet instanceof TeleportToLocation)
+			{
+				final TeleportToLocation ttl = (TeleportToLocation) packet;
+				_channel.writeAndFlush(new TeleportToLocationSalvation140(ttl));
+				packet = new ExTeleportToLocationActivateSalvation140(ttl);
+			}
+			else if (packet instanceof NpcHtmlMessage)
+			{
+				packet = new NpcHtmlMessageSalvation140((NpcHtmlMessage) packet);
+			}
+			else if (packet instanceof SystemMessage)
+			{
+				packet = new SystemMessageSalvation140((SystemMessage) packet);
+			}
+			else if (packet instanceof NpcSay)
+			{
+				packet = new NpcSaySalvation140((NpcSay) packet);
+			}
+			else if (packet instanceof ExUISetting)
+			{
+				packet = ExUISettingSalvation140.STATIC_PACKET;
+			}
+			else if (packet instanceof ExBasicActionList)
+			{
+				packet = ExBasicActionListSalvation140.STATIC_PACKET;
+			}
+			else if ((packet instanceof EtcStatusUpdate) && (_player != null))
+			{
+				packet = new EtcStatusUpdateSalvation140(_player);
+			}
+			else if (packet instanceof ExRotation)
+			{
+				packet = new ExRotationSalvation140((ExRotation) packet);
+			}
+			else if ((packet instanceof HennaInfo) && (_player != null))
+			{
+				packet = new HennaInfoSalvation140(_player);
+			}
+			else if (packet instanceof SendMacroList)
+			{
+				packet = new SendMacroListSalvation140((SendMacroList) packet);
+			}
+			else if ((packet instanceof FriendList) && (_player != null))
+			{
+				packet = new FriendListSalvation140(_player);
+			}
+			else if (packet instanceof TutorialShowHtml)
+			{
+				packet = new TutorialShowHtmlSalvation140((TutorialShowHtml) packet);
+			}
+			else if ((packet instanceof TradeStart) && (_player != null))
+			{
+				_channel.writeAndFlush(new TradeStartSalvation140(1, _player));
+				packet = new TradeStartSalvation140(2, _player);
+			}
+			else if (packet instanceof TradeOwnAdd)
+			{
+				final TradeOwnAdd toa = (TradeOwnAdd) packet;
+				_channel.writeAndFlush(new TradeOwnAddSalvation140(1, toa));
+				packet = new TradeOwnAddSalvation140(2, toa);
+			}
+			else if (packet instanceof TradeOtherAdd)
+			{
+				final TradeOtherAdd toa = (TradeOtherAdd) packet;
+				_channel.writeAndFlush(new TradeOtherAddSalvation140(1, toa));
+				packet = new TradeOtherAddSalvation140(2, toa);
+			}
+			else if (packet instanceof WareHouseDepositList)
+			{
+				final WareHouseDepositList wh = (WareHouseDepositList) packet;
+				_channel.writeAndFlush(new WareHouseDepositListSalvation140(1, wh));
+				packet = new WareHouseDepositListSalvation140(2, wh);
+			}
+			else if (packet instanceof WareHouseWithdrawalList)
+			{
+				final WareHouseWithdrawalList wh = (WareHouseWithdrawalList) packet;
+				_channel.writeAndFlush(new WareHouseWithdrawalListSalvation140(1, wh, _player));
+				packet = new WareHouseWithdrawalListSalvation140(2, wh, _player);
+			}
+			else if (packet instanceof MultiSellList)
+			{
+				packet = new MultiSellListSalvation140((MultiSellList) packet);
+			}
+			else if (packet instanceof PartySmallWindowAll)
+			{
+				packet = new PartySmallWindowAllSalvation140((PartySmallWindowAll) packet);
+			}
+			else if (packet instanceof PartySmallWindowAdd)
+			{
+				packet = new PartySmallWindowAddSalvation140((PartySmallWindowAdd) packet);
+			}
+			else if (packet instanceof PartySmallWindowUpdate)
+			{
+				packet = new PartySmallWindowUpdateSalvation140((PartySmallWindowUpdate) packet);
+			}
+			else if (packet instanceof PartySpelled)
+			{
+				packet = new PartySpelledSalvation140((PartySpelled) packet);
+			}
+			else if (packet instanceof PledgeShowMemberListAll)
+			{
+				packet = new PledgeShowMemberListAllSalvation140((PledgeShowMemberListAll) packet);
+			}
+			else if (packet instanceof PledgeShowMemberListUpdate)
+			{
+				packet = new PledgeShowMemberListUpdateSalvation140((PledgeShowMemberListUpdate) packet);
+			}
+			else if (packet instanceof PledgeStatusChanged)
+			{
+				packet = new PledgeStatusChangedSalvation140((PledgeStatusChanged) packet);
+			}
+			else if (packet instanceof PledgeSkillList)
+			{
+				packet = new PledgeSkillListSalvation140((PledgeSkillList) packet);
+			}
+			else if (packet instanceof PledgeCrest)
+			{
+				packet = new PledgeCrestSalvation140((PledgeCrest) packet);
+			}
+			else if (packet instanceof PledgeShowInfoUpdate)
+			{
+				packet = new PledgeShowInfoUpdateSalvation140((PledgeShowInfoUpdate) packet);
+			}
+			else if (packet instanceof PetInfo)
+			{
+				packet = new PetInfoSalvation140((PetInfo) packet);
+			}
+			else if (packet instanceof PetStatusUpdate)
+			{
+				packet = new PetStatusUpdateSalvation140((PetStatusUpdate) packet);
+			}
+			else if (packet instanceof PetItemList)
+			{
+				packet = new PetItemListSalvation140((PetItemList) packet);
+			}
+			else if (packet instanceof EnchantResult)
+			{
+				packet = new EnchantResultSalvation140((EnchantResult) packet);
+			}
+			else if (packet instanceof ExPutEnchantTargetItemResult)
+			{
+				packet = new ExPutEnchantTargetItemResultSalvation140((ExPutEnchantTargetItemResult) packet);
+			}
+			else if (packet instanceof ExPutEnchantSupportItemResult)
+			{
+				packet = new ExPutEnchantSupportItemResultSalvation140((ExPutEnchantSupportItemResult) packet);
+			}
+			else if (packet instanceof ExOlympiadMode)
+			{
+				packet = new ExOlympiadModeSalvation140((ExOlympiadMode) packet);
+			}
+			else if (packet instanceof ExOlympiadUserInfo)
+			{
+				packet = new ExOlympiadUserInfoSalvation140((ExOlympiadUserInfo) packet);
+			}
+			else if (packet instanceof ExOlympiadSpelledInfo)
+			{
+				packet = new ExOlympiadSpelledInfoSalvation140((ExOlympiadSpelledInfo) packet);
+			}
+			else if (!((packet instanceof KeyPacket)
+				|| (packet instanceof LoginResult)
+				|| (packet instanceof LoginFail)
+				|| (packet instanceof CharSelectionInfo)
+				|| (packet instanceof CharCreateOk)
+				|| (packet instanceof CharCreateFail)
+				|| (packet instanceof NewCharacterSuccess)
+				|| (packet instanceof ExIsCharNameCreatable)
+				|| (packet instanceof Ex2ndPasswordCheckSalvation140)
+				|| (packet instanceof CharSelected)
+				|| (packet instanceof UserInfoSalvation140)
+				|| (packet instanceof ExUserInfoInvenWeightSalvation140)
+				|| (packet instanceof ExUserInfoEquipSlotSalvation140)
+				|| (packet instanceof ExStorageMaxCountSalvation140)
+				|| (packet instanceof ExQuestItemListSalvation140)
+				|| (packet instanceof ExAdenaInvenCountSalvation140)
+				|| (packet instanceof BuyListSalvation140)
+				|| (packet instanceof ExBuySellListSalvation140)
+				|| (packet instanceof ShowBoard)
+				|| (packet instanceof NpcSay)
+				|| (packet instanceof ExShowScreenMessage)
+				|| (packet instanceof ItemListSalvation140)
+				|| (packet instanceof SkillListSalvation140)
+				|| (packet instanceof NpcInfoSalvation140)
+				|| (packet instanceof ShortCutInitSalvation140)
+				|| (packet instanceof MyTargetSelectedSalvation140)
+				|| (packet instanceof NpcHtmlMessageSalvation140)
+				|| (packet instanceof SystemMessageSalvation140)
+				|| (packet instanceof NpcSaySalvation140)
+				|| (packet instanceof ExUISettingSalvation140)
+				|| (packet instanceof ExBasicActionListSalvation140)
+				|| (packet instanceof EtcStatusUpdateSalvation140)
+				|| (packet instanceof ExRotationSalvation140)
+				|| (packet instanceof HennaInfoSalvation140)
+				|| (packet instanceof SendMacroListSalvation140)
+				|| (packet instanceof FriendListSalvation140)
+				|| (packet instanceof TutorialShowHtmlSalvation140)
+				|| (packet instanceof TradeStartSalvation140)
+				|| (packet instanceof TradeOwnAddSalvation140)
+				|| (packet instanceof TradeOtherAddSalvation140)
+				|| (packet instanceof WareHouseDepositListSalvation140)
+				|| (packet instanceof WareHouseWithdrawalListSalvation140)
+				|| (packet instanceof MultiSellListSalvation140)
+				|| (packet instanceof ChangeWaitType)
+				|| (packet instanceof ChangeMoveType)
+				|| (packet instanceof ChairSit)
+				|| (packet instanceof SendTradeRequest)
+				|| (packet instanceof TradeDone)
+				|| (packet instanceof AskJoinParty)
+				|| (packet instanceof JoinParty)
+				|| (packet instanceof QuestList)
+				|| (packet instanceof SkillCoolTime)
+				|| (packet instanceof ExSetCompassZoneCode)
+				|| (packet instanceof StaticObject)
+				|| (packet instanceof TutorialCloseHtml)
+				|| (packet instanceof PartySmallWindowAllSalvation140)
+				|| (packet instanceof PartySmallWindowAddSalvation140)
+				|| (packet instanceof PartySmallWindowUpdateSalvation140)
+				|| (packet instanceof PartySpelledSalvation140)
+				|| (packet instanceof PartySmallWindowDelete)
+				|| (packet instanceof PartySmallWindowDeleteAll)
+				|| (packet instanceof PartyMemberPosition)
+				|| (packet instanceof PledgeShowMemberListAllSalvation140)
+				|| (packet instanceof PledgeShowMemberListUpdateSalvation140)
+				|| (packet instanceof PledgeStatusChangedSalvation140)
+				|| (packet instanceof PledgeSkillListSalvation140)
+				|| (packet instanceof PledgeCrestSalvation140)
+				|| (packet instanceof PledgeShowInfoUpdateSalvation140)
+				|| (packet instanceof PledgeShowMemberListAdd)
+				|| (packet instanceof PledgeShowMemberListDelete)
+				|| (packet instanceof PledgeShowMemberListDeleteAll)
+				|| (packet instanceof PetInfoSalvation140)
+				|| (packet instanceof PetStatusUpdateSalvation140)
+				|| (packet instanceof PetItemListSalvation140)
+				|| (packet instanceof PetDelete)
+				|| (packet instanceof ChooseInventoryItem)
+				|| (packet instanceof EnchantResultSalvation140)
+				|| (packet instanceof ExPutEnchantTargetItemResultSalvation140)
+				|| (packet instanceof ExPutEnchantSupportItemResultSalvation140)
+				|| (packet instanceof ExOlympiadMatchEnd)
+				|| (packet instanceof ExOlympiadModeSalvation140)
+				|| (packet instanceof ExOlympiadUserInfoSalvation140)
+				|| (packet instanceof ExOlympiadSpelledInfoSalvation140)
+				|| (packet instanceof SiegeInfo)
+				|| (packet instanceof SiegeAttackerList)
+				|| (packet instanceof SiegeDefenderList)
+				|| (packet instanceof PrivateStoreMsgSell)
+				|| (packet instanceof PrivateStoreMsgBuy)
+				|| (packet instanceof TargetSelected)
+				|| (packet instanceof TargetUnselected)
+				|| (packet instanceof SystemMessage)
+				|| (packet instanceof ShowMiniMap)
+				|| (packet instanceof DeleteObject)
+				|| (packet instanceof CreatureSay)
+				|| (packet instanceof PlaySound)
+				|| (packet instanceof MoveToLocation)
+				|| (packet instanceof ValidateLocation)
+				|| (packet instanceof StopMove)
+				|| (packet instanceof ActionFailed)
+				|| (packet instanceof SunRise)
+				|| (packet instanceof SunSet)
+				|| (packet instanceof ClientSetTime)
+				|| (packet instanceof ServerClose)
+				|| (packet instanceof LeaveWorld)
+				|| (packet instanceof RestartResponse)
+				|| (packet instanceof TeleportToLocationSalvation140)
+				|| (packet instanceof ExTeleportToLocationActivateSalvation140)
+				|| (packet instanceof AttackSalvation140)
+				|| (packet instanceof MagicSkillUseSalvation140)
+				|| (packet instanceof MagicSkillLaunchedSalvation140)
+				|| (packet instanceof StatusUpdateSalvation140)
+				|| (packet instanceof DieSalvation140)
+				|| (packet instanceof DropItemSalvation140)
+				|| (packet instanceof SpawnItemSalvation140)
+				|| (packet instanceof InventoryUpdateSalvation140)
+				|| (packet instanceof AbnormalStatusUpdateSalvation140)
+				|| (packet instanceof SocialActionSalvation140)
+				|| (packet instanceof CharInfoSalvation140)
+				|| (packet instanceof Revive)
+				|| (packet instanceof MoveToPawn)
+				|| (packet instanceof GetItem)))
+			{
+				final String pktName = packet.getClass().getSimpleName();
+				if (SALVATION140_SKIPPED_LOGGED.add(pktName))
+				{
+					LOGGER.info("[Salvation140] Skipped unported H5 server packet: " + pktName);
+				}
+				packet.runImpl(_player);
+				return;
 			}
 		}
 		

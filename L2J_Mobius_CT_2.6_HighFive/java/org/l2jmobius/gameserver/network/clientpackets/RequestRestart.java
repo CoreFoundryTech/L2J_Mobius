@@ -138,7 +138,7 @@ public class RequestRestart implements IClientIncomingPacket
 		client.sendPacket(RestartResponse.valueOf(true));
 		
 		// send char list
-		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1);
+		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1, client.getProtocolProfile());
 		client.sendPacket(cl);
 		client.setCharSelection(cl.getCharInfo());
 	}

@@ -27,6 +27,11 @@ public class TeleportToLocation implements IClientOutgoingPacket
 	private final int _y;
 	private final int _z;
 	private final int _heading;
+	public int getTargetObjId() { return _targetObjId; }
+	public int getX() { return _x; }
+	public int getY() { return _y; }
+	public int getZ() { return _z; }
+	public int getHeading() { return _heading; }
 	
 	public TeleportToLocation(WorldObject obj, int x, int y, int z, int heading)
 	{

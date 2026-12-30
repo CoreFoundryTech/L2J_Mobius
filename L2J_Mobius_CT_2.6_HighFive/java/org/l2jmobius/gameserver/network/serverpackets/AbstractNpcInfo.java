@@ -86,6 +86,7 @@ public abstract class AbstractNpcInfo implements IClientOutgoingPacket
 	public static class NpcInfo extends AbstractNpcInfo
 	{
 		private final Npc _npc;
+		public Npc getNpc() { return _npc; }
 		private int _clanCrest = 0;
 		private int _allyCrest = 0;
 		private int _allyId = 0;

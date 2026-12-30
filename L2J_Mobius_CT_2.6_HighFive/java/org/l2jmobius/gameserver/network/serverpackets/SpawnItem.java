@@ -23,6 +23,7 @@ import org.l2jmobius.gameserver.network.OutgoingPackets;
 public class SpawnItem implements IClientOutgoingPacket
 {
 	private final ItemInstance _item;
+	public ItemInstance getItem() { return _item; }
 	
 	public SpawnItem(ItemInstance item)
 	{

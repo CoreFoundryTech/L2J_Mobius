@@ -32,6 +32,10 @@ public class RequestTutorialLinkHtml implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
+		if (client.isSalvation140Client())
+		{
+			packet.readD();
+		}
 		_bypass = packet.readS();
 		return true;
 	}

@@ -25,6 +25,8 @@ public class SocialAction implements IClientOutgoingPacket
 	
 	private final int _objectId;
 	private final int _actionId;
+	public int getObjectId() { return _objectId; }
+	public int getActionId() { return _actionId; }
 	
 	/**
 	 * @param objectId

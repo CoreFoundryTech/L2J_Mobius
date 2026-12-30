@@ -34,6 +34,11 @@ public class Attack implements IClientOutgoingPacket
 	private final Location _attackerLoc;
 	private final Location _targetLoc;
 	private final List<Hit> _hits = new ArrayList<>();
+	public int getAttackerObjId() { return _attackerObjId; }
+	public int getSsGrade() { return _ssGrade; }
+	public Location getAttackerLoc() { return _attackerLoc; }
+	public Location getTargetLoc() { return _targetLoc; }
+	public List<Hit> getHits() { return _hits; }
 	
 	/**
 	 * @param attacker

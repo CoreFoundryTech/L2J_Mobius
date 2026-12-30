@@ -147,33 +147,15 @@ public class ServerList implements IOutgoingPacket
 			packet.writeD(server._serverType); // 1: Normal, 2: Relax, 4: Public Test, 8: No Label, 16: Character Creation Restricted, 32: Event, 64: Free
 			packet.writeC(server._brackets ? 0x01 : 0x00);
 		}
-		packet.writeH(0x00); // unknown
+		packet.writeH(0xA4); // Salvation 140 footer marker
 		if (_charsOnServers != null)
 		{
-			packet.writeC(_charsOnServers.size());
-			for (int servId : _charsOnServers.keySet())
+			for (ServerData server : _servers)
 			{
-				packet.writeC(servId);
-				packet.writeC(_charsOnServers.get(servId));
-				if ((_charsToDelete == null) || !_charsToDelete.containsKey(servId))
-				{
-					packet.writeC(0x00);
-				}
-				else
-				{
-					packet.writeC(_charsToDelete.get(servId).length);
-					for (long deleteTime : _charsToDelete.get(servId))
-					{
-						packet.writeD((int) ((deleteTime - System.currentTimeMillis()) / 1000));
-					}
-				}
+				packet.writeC(server._serverId);
+				packet.writeC(_charsOnServers.getOrDefault(server._serverId, 0));
 			}
 		}
-		else
-		{
-			packet.writeC(0x00);
-		}
-		
 		return true;
 	}
 }

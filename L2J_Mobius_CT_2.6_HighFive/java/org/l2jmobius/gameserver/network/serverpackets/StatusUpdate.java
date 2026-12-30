@@ -59,6 +59,8 @@ public class StatusUpdate implements IClientOutgoingPacket
 	
 	private final int _objectId;
 	private final ArrayList<Attribute> _attributes = new ArrayList<>();
+	public int getObjectId() { return _objectId; }
+	public ArrayList<Attribute> getAttributes() { return _attributes; }
 	
 	static class Attribute
 	{

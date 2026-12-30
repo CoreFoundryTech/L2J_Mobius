@@ -30,6 +30,10 @@ public class BuyList implements IClientOutgoingPacket
 	private final Collection<Product> _list;
 	private final long _money;
 	private double _taxRate = 0;
+	public int getListId() { return _listId; }
+	public Collection<Product> getProducts() { return _list; }
+	public long getMoney() { return _money; }
+	public double getTaxRate() { return _taxRate; }
 	
 	public BuyList(BuyListHolder list, long currentMoney, double taxRate)
 	{

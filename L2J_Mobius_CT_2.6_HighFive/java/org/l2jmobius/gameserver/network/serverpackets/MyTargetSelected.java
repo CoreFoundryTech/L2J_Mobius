@@ -30,6 +30,8 @@ public class MyTargetSelected implements IClientOutgoingPacket
 {
 	private final int _objectId;
 	private final int _color;
+	public int getObjectId() { return _objectId; }
+	public int getColor() { return _color; }
 	
 	/**
 	 * @param player

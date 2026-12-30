@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.network.OutgoingPackets;
 public class AbnormalStatusUpdate implements IClientOutgoingPacket
 {
 	private final List<BuffInfo> _effects = new ArrayList<>();
+	public List<BuffInfo> getEffects() { return _effects; }
 	
 	public void addSkill(BuffInfo info)
 	{

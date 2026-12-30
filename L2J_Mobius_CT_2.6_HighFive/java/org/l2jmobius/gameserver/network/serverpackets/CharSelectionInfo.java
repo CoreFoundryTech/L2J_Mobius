@@ -198,7 +198,7 @@ public class CharSelectionInfo implements IClientOutgoingPacket
 		packet.writeD(size); // Created character count
 		packet.writeD(Config.MAX_CHARACTERS_NUMBER_PER_ACCOUNT);
 		packet.writeC(size >= Config.MAX_CHARACTERS_NUMBER_PER_ACCOUNT ? 0x01 : 0x00);
-		packet.writeC(0x00);
+		packet.writeC(0x02); // 0=can't play, 1=free until 85, 2=100% free play
 		packet.writeD(0x02); // Normal lobby.
 		packet.writeC(0x00); // Premium account prompt.
 		packet.writeC(0x00); // Protocol 140 marker.

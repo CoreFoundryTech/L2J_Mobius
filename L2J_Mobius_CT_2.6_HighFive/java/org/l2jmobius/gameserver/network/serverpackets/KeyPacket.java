@@ -55,8 +55,7 @@ public class KeyPacket implements IClientOutgoingPacket
 		packet.writeD(0x00); // obfuscation key
 		if (_protocolProfile == ClientProtocolProfile.SALVATION_140)
 		{
-			packet.writeC(0x00); // Classic flag
-			packet.writeC(0x00); // Arena flag
+			packet.writeC(0x01); // Classic flag = 1 -> loads native *_Classic.unr maps
 		}
 		return true;
 	}

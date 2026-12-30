@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.model.actor.instance.PlayerInstance;
 import org.l2jmobius.gameserver.model.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.model.items.instance.ItemInstance;
 import org.l2jmobius.gameserver.model.skills.Skill;
+import org.l2jmobius.gameserver.network.ConnectionState;
 import org.l2jmobius.gameserver.network.GameClient;
+import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrExtraUserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
@@ -52,6 +54,10 @@ public class RequestExEnchantSkillUntrain implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
+		if (client.getConnectionState() == ConnectionState.AUTHENTICATED)
+		{
+			return true;
+		}
 		_skillId = packet.readD();
 		_skillLvl = packet.readD();
 		return true;
@@ -60,6 +66,13 @@ public class RequestExEnchantSkillUntrain implements IClientIncomingPacket
 	@Override
 	public void run(GameClient client)
 	{
+		if (client.getConnectionState() == ConnectionState.AUTHENTICATED)
+		{
+			final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1, client.getProtocolProfile());
+			client.sendPacket(cl);
+			client.setCharSelection(cl.getCharInfo());
+			return;
+		}
 		if ((_skillId <= 0) || (_skillLvl <= 0))
 		{
 			return;

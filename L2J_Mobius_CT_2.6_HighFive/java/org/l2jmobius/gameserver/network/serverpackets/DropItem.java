@@ -24,6 +24,8 @@ public class DropItem implements IClientOutgoingPacket
 {
 	private final ItemInstance _item;
 	private final int _objectId;
+	public ItemInstance getDropItem() { return _item; }
+	public int getDropperObjId() { return _objectId; }
 	
 	/**
 	 * Constructor of the DropItem server packet

@@ -34,6 +34,10 @@ public class MagicSkillLaunched implements IClientOutgoingPacket
 	private final int _skillId;
 	private final int _skillLevel;
 	private final List<WorldObject> _targets;
+	public int getObjectId() { return _objectId; }
+	public int getSkillId() { return _skillId; }
+	public int getSkillLevel() { return _skillLevel; }
+	public List<WorldObject> getTargets() { return _targets; }
 	
 	public MagicSkillLaunched(Creature creature, int skillId, int skillLevel, WorldObject... targets)
 	{

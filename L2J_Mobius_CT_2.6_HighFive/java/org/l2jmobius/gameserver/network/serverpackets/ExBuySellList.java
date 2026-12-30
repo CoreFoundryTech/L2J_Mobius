@@ -29,6 +29,9 @@ public class ExBuySellList extends AbstractItemPacket
 	private ItemInstance[] _sellList = null;
 	private ItemInstance[] _refundList = null;
 	private final boolean _done;
+	public ItemInstance[] getSellList() { return _sellList; }
+	public ItemInstance[] getRefundList() { return _refundList; }
+	public boolean isDone() { return _done; }
 	
 	public ExBuySellList(PlayerInstance player, boolean done)
 	{

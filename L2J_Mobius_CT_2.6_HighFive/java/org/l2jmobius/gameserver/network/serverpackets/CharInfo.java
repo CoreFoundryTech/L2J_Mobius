@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.network.OutgoingPackets;
 public class CharInfo implements IClientOutgoingPacket
 {
 	private final PlayerInstance _player;
+	public PlayerInstance getPlayer() { return _player; }
 	private int _objId;
 	private int _x;
 	private int _y;

@@ -324,7 +324,7 @@ public class CharacterCreate implements IClientIncomingPacket
 		newChar.setOnlineStatus(true, false);
 		Disconnection.of(client, newChar).storeMe().deleteMe();
 		
-		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1);
+		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1, client.getProtocolProfile());
 		client.setCharSelection(cl.getCharInfo());
 	}
 	

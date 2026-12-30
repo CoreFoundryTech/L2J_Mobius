@@ -43,6 +43,12 @@ public class Die implements IClientOutgoingPacket
 	private final Creature _creature;
 	private boolean _isJailed;
 	private boolean _staticRes = false;
+	public int getObjectId() { return _objectId; }
+	public boolean canTeleport() { return _canTeleport; }
+	public boolean isSweepable() { return _sweepable; }
+	public Clan getClan() { return _clan; }
+	public Creature getCreature() { return _creature; }
+	public boolean isStaticRes() { return _staticRes; }
 	
 	public Die(Creature creature)
 	{

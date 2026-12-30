@@ -40,6 +40,13 @@ public class MagicSkillUse implements IClientOutgoingPacket
 	private final Creature _target;
 	private final List<Integer> _unknown = Collections.emptyList();
 	private final List<Location> _groundLocations;
+	public int getSkillId() { return _skillId; }
+	public int getSkillLevel() { return _skillLevel; }
+	public int getHitTime() { return _hitTime; }
+	public int getReuseDelay() { return _reuseDelay; }
+	public Creature getCreature() { return _creature; }
+	public Creature getTarget() { return _target; }
+	public List<Location> getGroundLocations() { return _groundLocations; }
 	
 	public MagicSkillUse(Creature creature, Creature target, int skillId, int skillLevel, int hitTime, int reuseDelay)
 	{
