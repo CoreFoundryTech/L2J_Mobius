@@ -259,6 +259,45 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveSubPledgeCrea
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarList;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarListSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.Salvation140ExOpcodeRewriter;
+import org.l2jmobius.gameserver.network.serverpackets.ExAirShipInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExAirShipTeleportList;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameAddPlayer;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameChangePoints;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameChangeTeam;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameChangeTimeToStart;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameCloseUI;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameEnd;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameEndSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameExtendedChangePoints;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameRemovePlayer;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameRequestReady;
+import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameTeamList;
+import org.l2jmobius.gameserver.network.serverpackets.ExDominionWarEnd;
+import org.l2jmobius.gameserver.network.serverpackets.ExDominionWarStart;
+import org.l2jmobius.gameserver.network.serverpackets.ExGetOffAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExGetOnAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExMoveToLocationAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExMoveToLocationInAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowAgitInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowCastleInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowCastleInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowDominionRegistry;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressMapInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressSiegeInfo;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowTerritory;
+import org.l2jmobius.gameserver.network.serverpackets.ExStopMoveAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExStopMoveInAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.ExValidateLocationInAirShip;
+import org.l2jmobius.gameserver.network.serverpackets.GetOffVehicle;
+import org.l2jmobius.gameserver.network.serverpackets.GetOnVehicle;
+import org.l2jmobius.gameserver.network.serverpackets.MoveToLocationInVehicle;
+import org.l2jmobius.gameserver.network.serverpackets.StopMoveInVehicle;
+import org.l2jmobius.gameserver.network.serverpackets.ValidateLocationInVehicle;
+import org.l2jmobius.gameserver.network.serverpackets.VehicleCheckLocation;
+import org.l2jmobius.gameserver.network.serverpackets.VehicleDeparture;
+import org.l2jmobius.gameserver.network.serverpackets.VehicleInfo;
+import org.l2jmobius.gameserver.network.serverpackets.VehicleStarted;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroListSalvation140;
@@ -869,6 +908,25 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 			else if (packet instanceof ExFishingStart) { packet = new ExFishingStartSalvation140((ExFishingStart) packet); }
 			else if (packet instanceof AllyCrest) { packet = new AllyCrestSalvation140((AllyCrest) packet); }
 			else if (packet instanceof PledgeReceiveWarList) { packet = new PledgeReceiveWarListSalvation140((PledgeReceiveWarList) packet); }
+			// Lote 7: Airships, Territory Wars, Castle/Fortress, Cratae's Cube
+			else if (packet instanceof ExAirShipInfo) { packet = new Salvation140ExOpcodeRewriter(packet, 0x61); }
+			else if (packet instanceof ExGetOnAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x64); }
+			else if (packet instanceof ExGetOffAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x65); }
+			else if (packet instanceof ExMoveToLocationAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x66); }
+			else if (packet instanceof ExStopMoveAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x67); }
+			else if (packet instanceof ExMoveToLocationInAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x6E); }
+			else if (packet instanceof ExStopMoveInAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x6F); }
+			else if (packet instanceof ExValidateLocationInAirShip) { packet = new Salvation140ExOpcodeRewriter(packet, 0x70); }
+			else if (packet instanceof ExAirShipTeleportList) { packet = new Salvation140ExOpcodeRewriter(packet, 0x9B); }
+			else if (packet instanceof ExShowTerritory) { packet = new Salvation140ExOpcodeRewriter(packet, 0x8D); }
+			else if (packet instanceof ExShowDominionRegistry) { packet = new Salvation140ExOpcodeRewriter(packet, 0x91); }
+			else if (packet instanceof ExDominionWarStart) { packet = new Salvation140ExOpcodeRewriter(packet, 0xA4); }
+			else if (packet instanceof ExDominionWarEnd) { packet = new Salvation140ExOpcodeRewriter(packet, 0xA5); }
+			else if (packet instanceof ExShowFortressMapInfo) { packet = new Salvation140ExOpcodeRewriter(packet, 0x7E); }
+			else if (packet instanceof ExShowCastleInfo) { packet = ExShowCastleInfoSalvation140.STATIC_PACKET; }
+			else if (packet instanceof ExCubeGameEnd) { packet = new ExCubeGameEndSalvation140((ExCubeGameEnd) packet); }
+			else if (packet instanceof ExCubeGameAddPlayer || packet instanceof ExCubeGameRemovePlayer || packet instanceof ExCubeGameChangeTeam || packet instanceof ExCubeGameChangeTimeToStart || packet instanceof ExCubeGameCloseUI || packet instanceof ExCubeGameRequestReady || packet instanceof ExCubeGameTeamList) { packet = new Salvation140ExOpcodeRewriter(packet, 0x98); }
+			else if (packet instanceof ExCubeGameChangePoints || packet instanceof ExCubeGameExtendedChangePoints) { packet = new Salvation140ExOpcodeRewriter(packet, 0x99); }
 			else if (!((packet instanceof KeyPacket)
 				|| (packet instanceof LoginResult)
 				|| (packet instanceof LoginFail)
@@ -995,6 +1053,20 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof ExFishingEnd)
 				|| (packet instanceof ExFishingStartCombat)
 				|| (packet instanceof ExFishingHpRegen)
+				|| (packet instanceof ExShowCastleInfoSalvation140)
+				|| (packet instanceof ExCubeGameEndSalvation140)
+				|| (packet instanceof ExShowFortressInfo)
+				|| (packet instanceof ExShowFortressSiegeInfo)
+				|| (packet instanceof ExShowAgitInfo)
+				|| (packet instanceof VehicleInfo)
+				|| (packet instanceof VehicleDeparture)
+				|| (packet instanceof VehicleCheckLocation)
+				|| (packet instanceof VehicleStarted)
+				|| (packet instanceof GetOnVehicle)
+				|| (packet instanceof GetOffVehicle)
+				|| (packet instanceof MoveToLocationInVehicle)
+				|| (packet instanceof StopMoveInVehicle)
+				|| (packet instanceof ValidateLocationInVehicle)
 				|| (packet instanceof TargetSelected)
 				|| (packet instanceof TargetUnselected)
 				|| (packet instanceof SystemMessage)
