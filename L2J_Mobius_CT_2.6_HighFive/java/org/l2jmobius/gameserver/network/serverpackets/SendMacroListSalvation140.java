@@ -8,8 +8,18 @@ import org.l2jmobius.gameserver.network.OutgoingPackets;
 
 public class SendMacroListSalvation140 implements IClientOutgoingPacket
 {
+	private final int _updateType; // 0=DELETE, 1=ADD/LIST, 2=MODIFY
+	private final int _macroId;
 	private final int _count;
 	private final Macro _macro;
+
+	public SendMacroListSalvation140(int updateType, int macroId, int count, Macro macro)
+	{
+		_updateType = updateType;
+		_macroId = macroId;
+		_count = count;
+		_macro = macro;
+	}
 
 	public SendMacroListSalvation140(SendMacroList src)
 	{
@@ -25,6 +35,8 @@ public class SendMacroListSalvation140 implements IClientOutgoingPacket
 			m = (Macro) f2.get(src);
 		}
 		catch (Exception e) {}
+		_updateType = 0x01; // LIST
+		_macroId = 0x00;
 		_count = cnt;
 		_macro = m;
 	}
@@ -33,11 +45,11 @@ public class SendMacroListSalvation140 implements IClientOutgoingPacket
 	public boolean write(PacketWriter packet)
 	{
 		OutgoingPackets.MACRO_LIST.writeId(packet);
-		packet.writeC(0x01); // LIST
-		packet.writeD(0x00);
+		packet.writeC(_updateType);
+		packet.writeD(_macroId);
 		packet.writeC(_count);
 		packet.writeC(_macro != null ? 1 : 0);
-		if (_macro != null)
+		if ((_macro != null) && (_updateType != 0x00))
 		{
 			packet.writeD(_macro.getId());
 			packet.writeS(_macro.getName());

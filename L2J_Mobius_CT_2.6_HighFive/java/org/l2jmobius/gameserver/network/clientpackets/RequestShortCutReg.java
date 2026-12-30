@@ -40,7 +40,7 @@ public class RequestShortCutReg implements IClientIncomingPacket
 		_slot = slot % 12;
 		_page = slot / 12;
 		_id = packet.readD();
-		_lvl = packet.readD();
+		if (client.isSalvation140Client()) { _lvl = packet.readH(); packet.readH(); } else { _lvl = packet.readD(); }
 		_characterType = packet.readD();
 		return true;
 	}
@@ -48,7 +48,7 @@ public class RequestShortCutReg implements IClientIncomingPacket
 	@Override
 	public void run(GameClient client)
 	{
-		if ((client.getPlayer() == null) || (_page > 10) || (_page < 0))
+		if ((client.getPlayer() == null) || (_page > 19) || (_page < 0))
 		{
 			return;
 		}

@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.enums.ShortcutType;
 import org.l2jmobius.gameserver.model.actor.instance.PlayerInstance;
 import org.l2jmobius.gameserver.model.interfaces.IRestorable;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
+import org.l2jmobius.gameserver.network.serverpackets.SendMacroListSalvation140;
 
 public class MacroList implements IRestorable
 {
@@ -73,6 +74,11 @@ public class MacroList implements IRestorable
 			}
 			_macroses.put(macro.getId(), macro);
 			registerMacroInDb(macro);
+			if ((_owner.getClient() != null) && _owner.getClient().isSalvation140Client())
+			{
+				_owner.sendPacket(new SendMacroListSalvation140(0x01, macro.getId(), _macroses.size(), macro));
+				return;
+			}
 		}
 		else
 		{
@@ -82,6 +88,11 @@ public class MacroList implements IRestorable
 				deleteMacroFromDb(old);
 			}
 			registerMacroInDb(macro);
+			if ((_owner.getClient() != null) && _owner.getClient().isSalvation140Client())
+			{
+				_owner.sendPacket(new SendMacroListSalvation140(0x02, macro.getId(), _macroses.size(), macro));
+				return;
+			}
 		}
 		sendUpdate();
 	}
@@ -102,7 +113,11 @@ public class MacroList implements IRestorable
 				_owner.deleteShortCut(sc.getSlot(), sc.getPage());
 			}
 		}
-		
+		if ((_owner.getClient() != null) && _owner.getClient().isSalvation140Client())
+		{
+			_owner.sendPacket(new SendMacroListSalvation140(0x00, id, _macroses.size(), null));
+			return;
+		}
 		sendUpdate();
 	}
 	

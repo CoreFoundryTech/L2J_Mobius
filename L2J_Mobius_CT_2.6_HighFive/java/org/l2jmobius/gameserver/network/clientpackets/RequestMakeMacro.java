@@ -41,7 +41,7 @@ public class RequestMakeMacro implements IClientIncomingPacket
 		final String _name = packet.readS();
 		final String _desc = packet.readS();
 		final String _acronym = packet.readS();
-		final int _icon = packet.readC();
+		final int _icon = client.isSalvation140Client() ? packet.readD() : packet.readC();
 		int _count = packet.readC();
 		if (_count > MAX_MACRO_LENGTH)
 		{

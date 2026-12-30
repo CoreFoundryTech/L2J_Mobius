@@ -329,6 +329,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessageSalvation140
 import org.l2jmobius.gameserver.network.serverpackets.NpcInfoSalvation140;
 import org.l2jmobius.gameserver.network.serverpackets.ShortCutInit;
 import org.l2jmobius.gameserver.network.serverpackets.ShortCutInitSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ShortCutRegisterSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ShortCutRegister;
+import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.TargetSelected;
 import org.l2jmobius.gameserver.network.serverpackets.TargetUnselected;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestItemList;
@@ -619,6 +622,10 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 			else if ((packet instanceof ShortCutInit) && (_player != null))
 			{
 				packet = new ShortCutInitSalvation140(_player);
+			}
+			else if (packet instanceof ShortCutRegister)
+			{
+				packet = new ShortCutRegisterSalvation140((ShortCutRegister) packet);
 			}
 			else if (packet instanceof MyTargetSelected)
 			{
@@ -952,6 +959,8 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof SkillListSalvation140)
 				|| (packet instanceof NpcInfoSalvation140)
 				|| (packet instanceof ShortCutInitSalvation140)
+				|| (packet instanceof ShortCutRegisterSalvation140)
+				|| (packet instanceof ConfirmDlg)
 				|| (packet instanceof MyTargetSelectedSalvation140)
 				|| (packet instanceof NpcHtmlMessageSalvation140)
 				|| (packet instanceof SystemMessageSalvation140)
