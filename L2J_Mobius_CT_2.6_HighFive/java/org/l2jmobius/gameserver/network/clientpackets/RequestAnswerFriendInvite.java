@@ -35,6 +35,7 @@ public class RequestAnswerFriendInvite implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
+		if (client.isSalvation140Client()) { packet.readC(); }
 		_response = packet.readD();
 		return true;
 	}

@@ -29,6 +29,7 @@ public class RequestTutorialQuestionMark implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
+		if (client.isSalvation140Client()) { packet.readC(); }
 		_number = packet.readD();
 		return true;
 	}

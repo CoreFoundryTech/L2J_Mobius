@@ -38,7 +38,7 @@ public class RequestExEnchantSkillInfoDetail implements IClientIncomingPacket
 	{
 		_type = packet.readD();
 		_skillId = packet.readD();
-		_skillLvl = packet.readD();
+		if (client.isSalvation140Client()) { _skillLvl = packet.readH(); final int sub = packet.readH(); if (sub > 1000) { _skillLvl = ((sub / 1000) * 100) + (sub % 1000); } } else { _skillLvl = packet.readD(); }
 		return true;
 	}
 	

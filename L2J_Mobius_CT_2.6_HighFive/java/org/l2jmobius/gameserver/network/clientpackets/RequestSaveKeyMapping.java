@@ -40,6 +40,7 @@ public class RequestSaveKeyMapping implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
+		if (client.isSalvation140Client()) { final int sz = packet.readD(); if ((sz > 0) && (sz <= packet.getReadableBytes())) { packet.readB(sz); } return true; }
 		int category = 0;
 		
 		packet.readD(); // Unknown

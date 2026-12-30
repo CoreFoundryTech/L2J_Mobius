@@ -40,6 +40,7 @@ public class RequestExEnchantItemAttribute implements IClientIncomingPacket
 	public boolean read(GameClient client, PacketReader packet)
 	{
 		_objectId = packet.readD();
+		if (client.isSalvation140Client() && (packet.getReadableBytes() >= 8)) { packet.readQ(); }
 		return true;
 	}
 	

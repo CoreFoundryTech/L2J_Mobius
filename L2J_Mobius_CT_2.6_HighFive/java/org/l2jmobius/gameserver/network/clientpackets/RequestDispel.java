@@ -38,7 +38,7 @@ public class RequestDispel implements IClientIncomingPacket
 	{
 		_objectId = packet.readD();
 		_skillId = packet.readD();
-		_skillLevel = packet.readD();
+		if (client.isSalvation140Client()) { _skillLevel = packet.readH(); packet.readH(); } else { _skillLevel = packet.readD(); }
 		return true;
 	}
 	

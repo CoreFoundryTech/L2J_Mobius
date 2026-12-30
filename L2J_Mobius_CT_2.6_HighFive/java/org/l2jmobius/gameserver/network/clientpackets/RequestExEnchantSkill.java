@@ -53,8 +53,7 @@ public class RequestExEnchantSkill implements IClientIncomingPacket
 	@Override
 	public boolean read(GameClient client, PacketReader packet)
 	{
-		_skillId = packet.readD();
-		_skillLvl = packet.readD();
+		if (client.isSalvation140Client()) { packet.readD(); _skillId = packet.readD(); _skillLvl = packet.readH(); final int sub = packet.readH(); if (sub > 1000) { _skillLvl = ((sub / 1000) * 100) + (sub % 1000); } } else { _skillId = packet.readD(); _skillLvl = packet.readD(); }
 		return true;
 	}
 	

@@ -31,6 +31,7 @@ public class RequestPledgeCrest implements IClientIncomingPacket
 	public boolean read(GameClient client, PacketReader packet)
 	{
 		_crestId = packet.readD();
+		if (client.isSalvation140Client() && (packet.getReadableBytes() >= 4)) { packet.readD(); }
 		return true;
 	}
 	

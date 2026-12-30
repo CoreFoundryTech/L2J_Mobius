@@ -39,6 +39,7 @@ public class RequestAutoSoulShot implements IClientIncomingPacket
 	{
 		_itemId = packet.readD();
 		_type = packet.readD();
+		if (client.isSalvation140Client() && (packet.getReadableBytes() >= 4)) { packet.readD(); }
 		return true;
 	}
 	

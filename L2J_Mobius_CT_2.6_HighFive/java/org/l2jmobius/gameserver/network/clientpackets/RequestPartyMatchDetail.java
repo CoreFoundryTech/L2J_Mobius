@@ -49,7 +49,7 @@ public class RequestPartyMatchDetail implements IClientIncomingPacket
 		// If player click AutoJoin values are -1 1 1
 		_unk1 = packet.readD();
 		_unk2 = packet.readD();
-		_unk3 = packet.readD();
+		_unk3 = client.isSalvation140Client() ? 0 : packet.readD();
 		return true;
 	}
 	

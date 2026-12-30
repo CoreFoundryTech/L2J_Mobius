@@ -37,7 +37,7 @@ public class RequestWithdrawPartyRoom implements IClientIncomingPacket
 	public boolean read(GameClient client, PacketReader packet)
 	{
 		_roomid = packet.readD();
-		_unk1 = packet.readD();
+		_unk1 = client.isSalvation140Client() ? 0 : packet.readD();
 		return true;
 	}
 	
