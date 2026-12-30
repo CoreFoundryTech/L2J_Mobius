@@ -175,6 +175,28 @@ import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgSell;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeAttackerList;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeDefenderList;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
+import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillDone;
+import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillList;
+import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillListSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExAutoSoulShot;
+import org.l2jmobius.gameserver.network.serverpackets.ExAutoSoulShotSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.ExNoticePostArrived;
+import org.l2jmobius.gameserver.network.serverpackets.ExNoticePostArrivedSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeInfo;
+import org.l2jmobius.gameserver.network.serverpackets.PledgeInfoSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreListBuy;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreListBuySalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreListSell;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreListSellSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreManageListBuy;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreManageListBuySalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreManageListSell;
+import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreManageListSellSalvation140;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeItemMakeInfo;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopMsg;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroListSalvation140;
@@ -704,6 +726,42 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 			{
 				packet = new ExOlympiadSpelledInfoSalvation140((ExOlympiadSpelledInfo) packet);
 			}
+			else if (packet instanceof ExAutoSoulShot)
+			{
+				packet = new ExAutoSoulShotSalvation140((ExAutoSoulShot) packet);
+			}
+			else if (packet instanceof AcquireSkillList)
+			{
+				packet = new AcquireSkillListSalvation140((AcquireSkillList) packet);
+			}
+			else if (packet instanceof PledgeInfo)
+			{
+				packet = new PledgeInfoSalvation140((PledgeInfo) packet);
+			}
+			else if (packet instanceof PrivateStoreManageListSell)
+			{
+				final PrivateStoreManageListSell ps = (PrivateStoreManageListSell) packet;
+				_channel.writeAndFlush(new PrivateStoreManageListSellSalvation140(1, ps));
+				packet = new PrivateStoreManageListSellSalvation140(2, ps);
+			}
+			else if (packet instanceof PrivateStoreListSell)
+			{
+				packet = new PrivateStoreListSellSalvation140((PrivateStoreListSell) packet);
+			}
+			else if (packet instanceof PrivateStoreManageListBuy)
+			{
+				final PrivateStoreManageListBuy ps = (PrivateStoreManageListBuy) packet;
+				_channel.writeAndFlush(new PrivateStoreManageListBuySalvation140(1, ps));
+				packet = new PrivateStoreManageListBuySalvation140(2, ps);
+			}
+			else if (packet instanceof PrivateStoreListBuy)
+			{
+				packet = new PrivateStoreListBuySalvation140((PrivateStoreListBuy) packet);
+			}
+			else if (packet instanceof ExNoticePostArrived)
+			{
+				packet = new ExNoticePostArrivedSalvation140((ExNoticePostArrived) packet);
+			}
 			else if (!((packet instanceof KeyPacket)
 				|| (packet instanceof LoginResult)
 				|| (packet instanceof LoginFail)
@@ -792,6 +850,20 @@ public class GameClient extends ChannelInboundHandler<GameClient>
 				|| (packet instanceof SiegeDefenderList)
 				|| (packet instanceof PrivateStoreMsgSell)
 				|| (packet instanceof PrivateStoreMsgBuy)
+				|| (packet instanceof ExAutoSoulShotSalvation140)
+				|| (packet instanceof AcquireSkillListSalvation140)
+				|| (packet instanceof AcquireSkillDone)
+				|| (packet instanceof PledgeInfoSalvation140)
+				|| (packet instanceof PrivateStoreManageListSellSalvation140)
+				|| (packet instanceof PrivateStoreListSellSalvation140)
+				|| (packet instanceof PrivateStoreManageListBuySalvation140)
+				|| (packet instanceof PrivateStoreListBuySalvation140)
+				|| (packet instanceof ExNoticePostArrivedSalvation140)
+				|| (packet instanceof RecipeBookItemList)
+				|| (packet instanceof RecipeItemMakeInfo)
+				|| (packet instanceof RecipeShopManageList)
+				|| (packet instanceof RecipeShopMsg)
+				|| (packet instanceof RecipeShopSellList)
 				|| (packet instanceof TargetSelected)
 				|| (packet instanceof TargetUnselected)
 				|| (packet instanceof SystemMessage)
